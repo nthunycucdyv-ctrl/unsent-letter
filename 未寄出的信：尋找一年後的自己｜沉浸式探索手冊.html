@@ -1,0 +1,1154 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>未寄出的信：尋找一年後的自己｜沉浸式探索手冊</title>
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js"></script>
+  <style>
+    :root {
+      --paper-bg: #FAF6F0;
+      --paper-card: #FFFDF9;
+      --ink-main: #2A2622;
+      --ink-muted: #665E55;
+      --forest: #2C3E35;
+      --sage: #5B7366;
+      --wax: #A63A3A;
+      --amber: #C88A3B;
+      --border-warm: #E5DCD0;
+    }
+
+    body {
+      background-color: var(--paper-bg);
+      color: var(--ink-main);
+      font-family: 'PingFang TC', 'Microsoft JhengHei', 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      background-image: radial-gradient(rgba(168, 150, 128, 0.14) 1px, transparent 0);
+      background-size: 24px 24px;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .font-serif-tc {
+      font-family: 'Songti TC', 'Noto Serif TC', 'PMingLiU', Georgia, serif;
+    }
+
+    .paper-card {
+      background: var(--paper-card);
+      border: 1px solid var(--border-warm);
+      box-shadow: 0 10px 30px -12px rgba(42, 38, 34, 0.08), 0 2px 6px -2px rgba(42, 38, 34, 0.04);
+    }
+
+    .letter-paper {
+      background: linear-gradient(180deg, #FFFDF8 0%, #FBF6EC 100%);
+      border: 1px solid #E2D5C1;
+      position: relative;
+    }
+
+    .letter-paper::before {
+      content: '';
+      position: absolute;
+      inset: 8px;
+      border: 1px solid rgba(200, 138, 59, 0.22);
+      pointer-events: none;
+      border-radius: 0.75rem;
+    }
+
+    .twilight-card {
+      background: linear-gradient(145deg, #1E292B 0%, #2B3A3D 55%, #3B322C 100%);
+      color: #F7F1E5;
+      border: 1px solid rgba(200, 138, 59, 0.35);
+    }
+
+    .wax-seal-btn {
+      background: radial-gradient(circle at 35% 30%, #C84B4B 0%, #9E2F2F 60%, #781F1F 100%);
+      box-shadow: 0 6px 18px rgba(120, 31, 31, 0.38), inset 0 2px 4px rgba(255, 210, 210, 0.35), inset 0 -3px 6px rgba(60, 10, 10, 0.45);
+      transition: transform 0.25s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.25s ease;
+    }
+
+    .wax-seal-btn:hover {
+      transform: scale(1.06);
+      box-shadow: 0 10px 24px rgba(120, 31, 31, 0.45), inset 0 2px 4px rgba(255, 210, 210, 0.45);
+    }
+
+    .wax-seal-btn:active {
+      transform: scale(0.96);
+    }
+
+    .sticky-note {
+      background: linear-gradient(135deg, #FFF8DC 0%, #FCEFB4 100%);
+      border: 1px solid #EAD788;
+      box-shadow: 4px 6px 14px rgba(130, 105, 45, 0.14);
+    }
+
+    .fade-in {
+      animation: fadeIn 0.45s ease-out forwards;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    @keyframes stampPop {
+      0% { transform: scale(1.8); opacity: 0; }
+      65% { transform: scale(0.92); opacity: 1; }
+      100% { transform: scale(1); opacity: 1; }
+    }
+
+    .stamp-animate {
+      animation: stampPop 0.55s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+
+    textarea, input[type="text"] {
+      transition: border-color 0.2s ease, box-shadow 0.2s ease, background-color 0.2s ease;
+    }
+
+    textarea:focus, input[type="text"]:focus {
+      outline: none;
+      border-color: var(--amber);
+      box-shadow: 0 0 0 3px rgba(200, 138, 59, 0.16);
+      background-color: #FFFFFF;
+    }
+
+    /* Hide scrollbar for horizontal step pills */
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+
+    @media print {
+      .no-print { display: none !important; }
+      body { background: #FFFFFF; }
+      .paper-card, .letter-paper { box-shadow: none !important; border: 1px solid #CCC !important; }
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col">
+
+  <!-- Top Navigation Bar -->
+  <header class="sticky top-0 z-30 bg-[#FAF6F0]/90 backdrop-blur-md border-b border-[#E5DCD0] no-print">
+    <div class="max-w-3xl mx-auto px-4 py-3 flex items-center justify-between gap-2">
+      <button id="btn-home-logo" type="button" class="flex items-center gap-2 text-left group">
+        <span class="w-8 h-8 rounded-full bg-[#2C3E35] text-[#FAF6F0] flex items-center justify-center shrink-0 group-hover:bg-[#A63A3A] transition-colors">
+          <i data-lucide="mail-open" class="w-4 h-4"></i>
+        </span>
+        <div class="leading-tight">
+          <div class="font-serif-tc font-bold text-sm sm:text-base text-[#2A2622]">未寄出的信</div>
+          <div class="text-[11px] text-[#665E55] hidden sm:block">尋找一年後的自己</div>
+        </div>
+      </button>
+
+      <div class="flex items-center gap-2">
+        <button id="btn-toggle-free" type="button" class="text-xs px-2.5 py-1.5 rounded-full border border-[#D8CBB8] bg-white/80 text-[#5B534A] hover:bg-[#F2EAE0] transition flex items-center gap-1.5" title="切換依序闖關或自由瀏覽模式">
+          <i data-lucide="unlock" class="w-3.5 h-3.5"></i>
+          <span id="free-mode-label">闖關模式</span>
+        </button>
+        <button id="btn-open-host" type="button" class="text-xs px-2.5 py-1.5 rounded-full border border-[#2C3E35]/25 bg-[#2C3E35]/5 text-[#2C3E35] hover:bg-[#2C3E35]/10 transition flex items-center gap-1.5">
+          <i data-lucide="compass" class="w-3.5 h-3.5"></i>
+          <span>引導員手冊</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- Station Progress Bar (Visible once journey starts) -->
+    <div id="progress-strip" class="hidden border-t border-[#ECE4D8] bg-[#FAF6F0]/95">
+      <div class="max-w-3xl mx-auto px-3 py-2 flex items-center gap-1.5 overflow-x-auto no-scrollbar" id="station-nav-pills">
+        <!-- Rendered by JS -->
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Content Area -->
+  <main class="flex-1 max-w-3xl w-full mx-auto px-4 py-6 sm:py-8">
+    <div id="app-view" class="fade-in">
+      <!-- Dynamic view rendered by JS -->
+    </div>
+  </main>
+
+  <!-- Footer -->
+  <footer class="max-w-3xl w-full mx-auto px-4 py-5 text-center text-xs text-[#8A7F72] border-t border-[#EAE1D4]/70 no-print">
+    <div class="flex flex-wrap items-center justify-center gap-x-4 gap-y-1">
+      <span id="save-status" class="inline-flex items-center gap-1">
+        <i data-lucide="check-circle-2" class="w-3.5 h-3.5 text-[#5B7366]"></i>
+        填寫內容會自動保存在你的裝置中
+      </span>
+      <button id="btn-reset-prompt" type="button" class="underline hover:text-[#A63A3A] transition">清除本機紀錄</button>
+    </div>
+  </footer>
+
+  <!-- Toast Notification -->
+  <div id="toast" class="fixed bottom-5 left-1/2 -translate-x-1/2 z-50 pointer-events-none opacity-0 transition-all duration-300 translate-y-2 no-print">
+    <div id="toast-inner" class="px-4 py-2.5 rounded-full bg-[#2C3E35] text-[#FAF6F0] text-sm shadow-lg flex items-center gap-2">
+      <i data-lucide="sparkles" class="w-4 h-4 text-[#E6B86A]"></i>
+      <span id="toast-msg">已儲存</span>
+    </div>
+  </div>
+
+  <!-- Host Guide Confirmation / Modal -->
+  <div id="host-modal" class="fixed inset-0 z-40 hidden bg-black/50 backdrop-blur-xs flex items-center justify-center p-4 no-print">
+    <div class="paper-card rounded-2xl max-w-2xl w-full max-h-[88vh] flex flex-col overflow-hidden fade-in">
+      <div class="px-5 py-4 border-b border-[#E5DCD0] flex items-center justify-between bg-[#F6EFE5]">
+        <div class="flex items-center gap-2">
+          <i data-lucide="book-open-check" class="w-5 h-5 text-[#2C3E35]"></i>
+          <h2 class="font-serif-tc font-bold text-lg text-[#2A2622]">引導員執行手冊（100 分鐘版）</h2>
+        </div>
+        <button id="btn-close-host" type="button" class="p-1.5 rounded-lg hover:bg-black/5 text-[#665E55]">
+          <i data-lucide="x" class="w-5 h-5"></i>
+        </button>
+      </div>
+      <div id="host-modal-body" class="p-5 overflow-y-auto space-y-5 text-sm leading-relaxed text-[#3B352F]">
+        <!-- Rendered by JS -->
+      </div>
+    </div>
+  </div>
+
+  <!-- Reset Confirmation Modal -->
+  <div id="reset-modal" class="fixed inset-0 z-40 hidden bg-black/50 backdrop-blur-xs flex items-center justify-center p-4 no-print">
+    <div class="paper-card rounded-2xl max-w-sm w-full p-6 space-y-4 fade-in">
+      <div class="flex items-center gap-2.5 text-[#A63A3A]">
+        <i data-lucide="alert-triangle" class="w-5 h-5"></i>
+        <h3 class="font-serif-tc font-bold text-lg">確定要清除所有填寫紀錄？</h3>
+      </div>
+      <p class="text-sm text-[#665E55]">清除後，你在各站寫下的反思與給一年後自己的信將會從此裝置移除，且無法復原。建議先匯出保存。</p>
+      <div class="flex justify-end gap-2 pt-2">
+        <button id="btn-cancel-reset" type="button" class="px-4 py-2 rounded-xl border border-[#D8CBB8] text-sm text-[#5B534A] hover:bg-[#F5EFE6]">取消</button>
+        <button id="btn-confirm-reset" type="button" class="px-4 py-2 rounded-xl bg-[#A63A3A] text-white text-sm hover:bg-[#8E2F2F]">確定清除</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Journey Summary Inspiration Drawer (for Epilogue) -->
+  <div id="notes-modal" class="fixed inset-0 z-40 hidden bg-black/50 backdrop-blur-xs flex items-center justify-center p-4 no-print">
+    <div class="paper-card rounded-2xl max-w-xl w-full max-h-[82vh] flex flex-col overflow-hidden fade-in">
+      <div class="px-5 py-4 border-b border-[#E5DCD0] flex items-center justify-between bg-[#F6EFE5]">
+        <h3 class="font-serif-tc font-bold text-base text-[#2A2622]">回顧你剛才在各站寫下的心聲</h3>
+        <button id="btn-close-notes" type="button" class="p-1.5 rounded-lg hover:bg-black/5 text-[#665E55]">
+          <i data-lucide="x" class="w-5 h-5"></i>
+        </button>
+      </div>
+      <div id="notes-modal-body" class="p-5 overflow-y-auto space-y-4 text-sm text-[#3B352F]"></div>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      const STORAGE_KEY = 'unsent_letter_journey_v1';
+
+      // 六大站點資料（總時長 100 分鐘）
+      const STATIONS = [
+        { id: 0, short: '序章', title: '神秘來信', time: '10 分鐘', place: '集合廣場', unlockType: '啟程信封' },
+        { id: 1, short: '第一站', title: '如果人生是一個故事', time: '15 分鐘', place: '涼亭／閱讀區', unlockType: '故事解鎖' },
+        { id: 2, short: '第二站', title: '一個人的旅程', time: '15 分鐘', place: '靜謐步道', unlockType: '獨處解鎖' },
+        { id: 3, short: '第三站', title: '微光與牽絆', time: '20 分鐘', place: '林蔭草坪', unlockType: '連結解鎖' },
+        { id: 4, short: '第四站', title: '卸下行李的時刻', time: '15 分鐘', place: '暮色觀景台', unlockType: '釋放解鎖' },
+        { id: 5, short: '終章', title: '寫給一年後的信', time: '25 分鐘', place: '自由角落', unlockType: '封存寄出' }
+      ];
+
+      // 預設狀態
+      function getDefaultState() {
+        return {
+          currentView: 'welcome', // 'welcome' | 'station'
+          currentStation: 0,
+          unlockedMax: 0,
+          freeMode: false,
+          envelopeOpened: false,
+          letterSealed: false,
+          sealedDate: '',
+          travelerName: '',
+          answers: {
+            // 第一站
+            s1_chapterTitle: '',
+            s1_keywords: '',
+            s1_highlight: '',
+            // 第二站
+            s2_quietMoment: '',
+            s2_innerVoice: '',
+            // 第三站
+            s3_lightBearer: '',
+            s3_gratefulThing: '',
+            // 第四站
+            s4_letGo: '',
+            s4_keepWithMe: '',
+            // 終章
+            letterBody: '',
+            letterSign: '',
+            oneWordWish: ''
+          }
+        };
+      }
+
+      let state = loadState();
+      let toastTimer = null;
+
+      function loadState() {
+        try {
+          const raw = localStorage.getItem(STORAGE_KEY);
+          if (!raw) return getDefaultState();
+          const parsed = JSON.parse(raw);
+          const def = getDefaultState();
+          return {
+            ...def,
+            ...parsed,
+            answers: { ...def.answers, ...(parsed.answers || {}) }
+          };
+        } catch (e) {
+          console.warn('無法讀取本機紀錄，使用預設值', e);
+          return getDefaultState();
+        }
+      }
+
+      function saveState(showToastMsg) {
+        try {
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+          updateSaveStatus('已自動保存於本機');
+          if (showToastMsg) showToast(showToastMsg);
+        } catch (e) {
+          updateSaveStatus('無法寫入本機儲存空間');
+        }
+      }
+
+      function updateSaveStatus(text) {
+        const el = document.getElementById('save-status');
+        if (!el) return;
+        el.innerHTML = `<i data-lucide="check-circle-2" class="w-3.5 h-3.5 text-[#5B7366]"></i> ${escapeHtml(text)}`;
+        if (window.lucide) lucide.createIcons();
+      }
+
+      function showToast(msg) {
+        const toast = document.getElementById('toast');
+        const msgEl = document.getElementById('toast-msg');
+        if (!toast || !msgEl) return;
+        msgEl.textContent = msg;
+        toast.classList.remove('opacity-0', 'translate-y-2');
+        toast.classList.add('opacity-100', 'translate-y-0');
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => {
+          toast.classList.remove('opacity-100', 'translate-y-0');
+          toast.classList.add('opacity-0', 'translate-y-2');
+        }, 2200);
+      }
+
+      function escapeHtml(str) {
+        return String(str || '')
+          .replace(/&/g, '&amp;')
+          .replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;')
+          .replace(/"/g, '&quot;')
+          .replace(/'/g, '&#39;');
+      }
+
+      function formatToday() {
+        const d = new Date();
+        const y = d.getFullYear();
+        const m = String(d.getMonth() + 1).padStart(2, '0');
+        const day = String(d.getDate()).padStart(2, '0');
+        return `${y} 年 ${m} 月 ${day} 日`;
+      }
+
+      function formatNextYear() {
+        const d = new Date();
+        const y = d.getFullYear() + 1;
+        const m = String(d.getMonth() + 1).padStart(2, '0');
+        const day = String(d.getDate()).padStart(2, '0');
+        return `${y} 年 ${m} 月 ${day} 日`;
+      }
+
+      // 渲染頂部站點進度條
+      function renderProgressBar() {
+        const strip = document.getElementById('progress-strip');
+        const pills = document.getElementById('station-nav-pills');
+        const modeLabel = document.getElementById('free-mode-label');
+
+        if (modeLabel) {
+          modeLabel.textContent = state.freeMode ? '自由模式' : '闖關模式';
+        }
+        const toggleBtn = document.getElementById('btn-toggle-free');
+        if (toggleBtn) {
+          toggleBtn.innerHTML = `<i data-lucide="${state.freeMode ? 'unlock' : 'lock'}" class="w-3.5 h-3.5"></i><span id="free-mode-label">${state.freeMode ? '自由模式' : '闖關模式'}</span>`;
+        }
+
+        if (state.currentView === 'welcome') {
+          strip.classList.add('hidden');
+          return;
+        }
+        strip.classList.remove('hidden');
+
+        pills.innerHTML = STATIONS.map(st => {
+          const isCurrent = state.currentStation === st.id;
+          const isUnlocked = state.freeMode || st.id <= state.unlockedMax;
+          const isDone = st.id < state.unlockedMax || (st.id === 5 && state.letterSealed);
+
+          let cls = 'shrink-0 px-3 py-1.5 rounded-full text-xs font-medium flex items-center gap-1.5 transition border ';
+          if (isCurrent) {
+            cls += 'bg-[#2C3E35] text-[#FAF6F0] border-[#2C3E35] shadow-sm';
+          } else if (isUnlocked) {
+            cls += 'bg-white/90 text-[#4A433B] border-[#E0D6C6] hover:bg-[#F3ECE1]';
+          } else {
+            cls += 'bg-[#EFE8DD]/60 text-[#A89E92] border-transparent cursor-not-allowed';
+          }
+
+          const icon = isDone && !isCurrent
+            ? '<i data-lucide="check" class="w-3 h-3 text-[#5B7366]"></i>'
+            : (!isUnlocked ? '<i data-lucide="lock" class="w-3 h-3"></i>' : '');
+
+          return `<button type="button" data-goto="${st.id}" ${isUnlocked ? '' : 'disabled'} class="${cls}">${icon}<span>${st.short}</span></button>`;
+        }).join('');
+
+        pills.querySelectorAll('button[data-goto]').forEach(btn => {
+          btn.addEventListener('click', () => {
+            const target = Number(btn.getAttribute('data-goto'));
+            if (state.freeMode || target <= state.unlockedMax) {
+              state.currentStation = target;
+              saveState();
+              render();
+              window.scrollTo({ top: 0, behavior: 'smooth' });
+            }
+          });
+        });
+      }
+
+      // 歡迎首頁
+      function renderWelcome() {
+        const hasProgress = state.envelopeOpened || state.unlockedMax > 0 || state.letterBody;
+        return `
+          <section class="paper-card rounded-3xl p-6 sm:p-10 text-center space-y-6 relative overflow-hidden">
+            <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#2C3E35]/8 text-[#2C3E35] text-xs font-medium">
+              <i data-lucide="clock" class="w-3.5 h-3.5"></i>
+              <span>沉浸式自我探索手冊・約 100 分鐘</span>
+            </div>
+
+            <div class="space-y-3 max-w-xl mx-auto">
+              <h1 class="font-serif-tc text-3xl sm:text-4xl font-bold text-[#2A2622] tracking-wide leading-snug">
+                未寄出的信：<br class="sm:hidden">尋找一年後的自己
+              </h1>
+              <p class="text-[#665E55] text-sm sm:text-base leading-relaxed">
+                在忙碌與喧囂的縫隙裡，替自己留下一段不被打擾的散步時光。<br>
+                走過六個站點，整理今年的故事，並親手封存一封寄往明年今日的信。
+              </p>
+            </div>
+
+            <!-- Traveler Name -->
+            <div class="max-w-xs mx-auto text-left space-y-1.5 pt-1">
+              <label for="input-traveler-name" class="block text-xs text-[#665E55] text-center">出發前，希望我們怎麼稱呼你？（選填）</label>
+              <input id="input-traveler-name" type="text" value="${escapeHtml(state.travelerName)}" placeholder="例如：阿晴、旅人..." class="w-full px-4 py-2.5 rounded-xl border border-[#DDD1C0] bg-[#FAF6F0]/70 text-center text-sm text-[#2A2622]">
+            </div>
+
+            <!-- Station Preview Grid -->
+            <div class="grid grid-cols-2 sm:grid-cols-3 gap-2.5 text-left pt-2">
+              ${STATIONS.map(st => `
+                <div class="rounded-2xl border border-[#EAE0D2] bg-[#FAF6F0]/70 p-3 space-y-1">
+                  <div class="flex items-center justify-between text-[11px] text-[#8A7E70]">
+                    <span>${st.short}</span>
+                    <span>${st.time}</span>
+                  </div>
+                  <div class="font-serif-tc font-bold text-sm text-[#2A2622]">${st.title}</div>
+                  <div class="text-[11px] text-[#665E55] flex items-center gap-1">
+                    <i data-lucide="map-pin" class="w-3 h-3"></i>${st.place}
+                  </div>
+                </div>
+              `).join('')}
+            </div>
+
+            <div class="pt-3 flex flex-col sm:flex-row items-center justify-center gap-3">
+              <button id="btn-start-journey" type="button" class="w-full sm:w-auto px-8 py-3.5 rounded-full bg-[#2C3E35] hover:bg-[#23322B] text-[#FAF6F0] font-medium text-sm sm:text-base shadow-md transition flex items-center justify-center gap-2">
+                <i data-lucide="mail" class="w-4 h-4"></i>
+                <span>${hasProgress ? '繼續未完成的旅程' : '啟程：拆開神秘來信'}</span>
+              </button>
+              <button id="btn-welcome-host" type="button" class="w-full sm:w-auto px-5 py-3 rounded-full border border-[#D8CBB8] bg-white hover:bg-[#F5EFE6] text-[#5B534A] text-sm transition flex items-center justify-center gap-1.5">
+                <i data-lucide="compass" class="w-4 h-4"></i>
+                <span>查看引導員手冊</span>
+              </button>
+            </div>
+          </section>
+        `;
+      }
+
+      // 站點共通標頭
+      function stationHeader(st) {
+        return `
+          <div class="flex flex-wrap items-center justify-between gap-2 pb-4 border-b border-[#EAE0D2]">
+            <div class="space-y-1">
+              <div class="flex items-center gap-2 text-xs text-[#8A7E70]">
+                <span class="px-2 py-0.5 rounded-full bg-[#2C3E35]/10 text-[#2C3E35] font-medium">${st.short}</span>
+                <span class="inline-flex items-center gap-1"><i data-lucide="clock" class="w-3 h-3"></i>${st.time}</span>
+                <span class="inline-flex items-center gap-1"><i data-lucide="map-pin" class="w-3 h-3"></i>${st.place}</span>
+              </div>
+              <h2 class="font-serif-tc text-2xl sm:text-3xl font-bold text-[#2A2622]">${st.title}</h2>
+            </div>
+            <span class="text-xs px-3 py-1 rounded-full border border-[#E0D4C3] bg-[#FAF6F0] text-[#665E55]">${st.unlockType}</span>
+          </div>
+        `;
+      }
+
+      // 站點底部導覽按鈕
+      function stationFooterNav(stId, nextLabel, canProceed = true) {
+        const isFirst = stId === 0;
+        const isLast = stId === 5;
+        return `
+          <div class="pt-6 mt-6 border-t border-[#EAE0D2] flex items-center justify-between gap-3 no-print">
+            <button type="button" id="btn-prev-station" class="px-4 py-2.5 rounded-xl border border-[#D8CBB8] bg-white hover:bg-[#F5EFE6] text-sm text-[#5B534A] transition flex items-center gap-1.5 ${isFirst ? 'opacity-40 pointer-events-none' : ''}">
+              <i data-lucide="arrow-left" class="w-4 h-4"></i>
+              <span>上一站</span>
+            </button>
+            ${!isLast ? `
+              <button type="button" id="btn-next-station" class="px-6 py-2.5 rounded-xl ${canProceed ? 'bg-[#2C3E35] hover:bg-[#23322B] text-[#FAF6F0]' : 'bg-[#D8CFC3] text-[#7D7469] cursor-not-allowed'} text-sm font-medium shadow-sm transition flex items-center gap-1.5">
+                <span>${nextLabel || '解鎖並前往下一站'}</span>
+                <i data-lucide="arrow-right" class="w-4 h-4"></i>
+              </button>
+            ` : `
+              <button type="button" id="btn-back-home" class="px-5 py-2.5 rounded-xl border border-[#2C3E35]/30 bg-[#2C3E35]/5 hover:bg-[#2C3E35]/10 text-sm text-[#2C3E35] font-medium transition flex items-center gap-1.5">
+                <i data-lucide="home" class="w-4 h-4"></i>
+                <span>返回手冊首頁</span>
+              </button>
+            `}
+          </div>
+        `;
+      }
+
+      // 序章：神秘來信（含火漆印章動畫）
+      function renderStation0() {
+        const st = STATIONS[0];
+        const name = state.travelerName ? `${escapeHtml(state.travelerName)}` : '親愛的旅人';
+        const opened = state.envelopeOpened;
+
+        return `
+          <article class="paper-card rounded-3xl p-5 sm:p-8 space-y-6">
+            ${stationHeader(st)}
+
+            <p class="text-sm sm:text-base text-[#5B534A] leading-relaxed">
+              在正式踏上這趟旅程前，有人替你留下一封沒有署名的信。深呼吸三次，把手機調成靜音，準備好了嗎？點擊下方的紅色火漆印章，拆開這封信。
+            </p>
+
+            ${!opened ? `
+              <!-- 未拆封信封 -->
+              <div class="relative rounded-2xl border border-[#DFD2BE] bg-gradient-to-br from-[#F7EFE2] via-[#FBF6EE] to-[#EFE4D2] p-8 sm:p-12 text-center shadow-inner overflow-hidden">
+                <div class="absolute top-0 left-0 right-0 h-24 bg-gradient-to-b from-[#EADBCA]/70 to-transparent pointer-events-none" style="clip-path: polygon(0 0, 100% 0, 50% 100%);"></div>
+                <div class="relative z-10 space-y-6">
+                  <div class="font-serif-tc text-sm tracking-widest text-[#8A7A66]">TO：${name}</div>
+                  <div class="font-serif-tc text-xl sm:text-2xl font-bold text-[#2A2622]">致　即將出發的你</div>
+                  <div class="pt-2 flex flex-col items-center gap-3">
+                    <button id="btn-break-seal" type="button" class="wax-seal-btn w-20 h-20 rounded-full text-[#FDEAE6] flex items-center justify-center cursor-pointer" aria-label="點擊火漆印章拆開信封">
+                      <i data-lucide="feather" class="w-8 h-8"></i>
+                    </button>
+                    <span class="text-xs text-[#8A5A4A] font-medium tracking-wide animate-pulse">輕點火漆印章・拆開神秘來信</span>
+                  </div>
+                </div>
+              </div>
+            ` : `
+              <!-- 已拆封信紙 -->
+              <div class="letter-paper rounded-2xl p-6 sm:p-8 space-y-4 fade-in">
+                <div class="flex items-center justify-between text-xs text-[#8A7A66]">
+                  <span>啟程日・${formatToday()}</span>
+                  <span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-[#A63A3A]/10 text-[#A63A3A] font-medium stamp-animate">
+                    <i data-lucide="mail-open" class="w-3 h-3"></i> 已拆封
+                  </span>
+                </div>
+                <div class="font-serif-tc text-base sm:text-lg leading-loose text-[#2F2A24] space-y-4 pt-2">
+                  <p>${name}，你好：</p>
+                  <p>謝謝你願意在今天，把時間交還給自己。</p>
+                  <p>這趟 100 分鐘的小旅行沒有標準答案，也沒有人會評分。你只需要帶著一顆稍微放慢下來的心，依序走過四個風景，然後在終點，寫一封信給一年後的自己。</p>
+                  <p>也許你現在正帶著期待，也許有點迷惘或疲憊——沒關係，那都是此時此刻最真實的你。我們出發吧。</p>
+                  <p class="text-right text-sm text-[#665E55] pt-2">—— 一位正在未來等你的旅伴</p>
+                </div>
+              </div>
+            `}
+
+            ${stationFooterNav(0, '前往第一站：如果人生是一個故事', opened || state.freeMode)}
+          </article>
+        `;
+      }
+
+      // 第一站：如果人生是一個故事
+      function renderStation1() {
+        const st = STATIONS[1];
+        const a = state.answers;
+        return `
+          <article class="paper-card rounded-3xl p-5 sm:p-8 space-y-6">
+            ${stationHeader(st)}
+
+            <div class="rounded-2xl bg-[#F6EFE5] border border-[#E6DAC8] p-4 sm:p-5 space-y-2">
+              <div class="text-xs font-medium text-[#8C6239] flex items-center gap-1.5">
+                <i data-lucide="book-open" class="w-4 h-4"></i> 情境引言
+              </div>
+              <p class="font-serif-tc text-sm sm:text-base text-[#3A332B] leading-relaxed">
+                「如果把過去這一年看成一本書裡的某一個章節，它不會是完美的童話，但一定有讓你停下腳步、偷偷微笑，或咬牙走過來的段落。」
+              </p>
+            </div>
+
+            <div class="space-y-5">
+              <div class="space-y-2">
+                <label for="s1_chapterTitle" class="block text-sm font-bold text-[#2A2622]">1. 如果要替過去這一年命名，這個章節的標題會是？</label>
+                <input id="s1_chapterTitle" data-field="s1_chapterTitle" type="text" value="${escapeHtml(a.s1_chapterTitle)}" placeholder="例如：《慢慢學會說不》、《在雨中等天晴》..." class="w-full px-4 py-3 rounded-xl border border-[#DDD1C0] bg-[#FAF6F0]/60 text-sm">
+              </div>
+
+              <div class="space-y-2">
+                <label for="s1_keywords" class="block text-sm font-bold text-[#2A2622]">2. 用三個關鍵字形容這一年的節奏或心情：</label>
+                <input id="s1_keywords" data-field="s1_keywords" type="text" value="${escapeHtml(a.s1_keywords)}" placeholder="例如：忙碌、溫柔、重新出發" class="w-full px-4 py-3 rounded-xl border border-[#DDD1C0] bg-[#FAF6F0]/60 text-sm">
+              </div>
+
+              <div class="space-y-2">
+                <label for="s1_highlight" class="block text-sm font-bold text-[#2A2622]">3. 閉上眼回想，有沒有一個畫面或小事，你想留給這一年的自己當作書籤？</label>
+                <textarea id="s1_highlight" data-field="s1_highlight" rows="4" placeholder="寫下那個讓你覺得『啊，真好』或『我竟然走過來了』的片刻..." class="w-full px-4 py-3 rounded-xl border border-[#DDD1C0] bg-[#FAF6F0]/60 text-sm leading-relaxed">${escapeHtml(a.s1_highlight)}</textarea>
+              </div>
+            </div>
+
+            ${stationFooterNav(1, '前往第二站：一個人的旅程', true)}
+          </article>
+        `;
+      }
+
+      // 第二站：一個人的旅程
+      function renderStation2() {
+        const st = STATIONS[2];
+        const a = state.answers;
+        return `
+          <article class="paper-card rounded-3xl p-5 sm:p-8 space-y-6">
+            ${stationHeader(st)}
+
+            <div class="sticky-note rounded-2xl p-4 sm:p-5 space-y-2 -rotate-[0.6deg]">
+              <div class="text-xs font-bold text-[#8A6D1F] flex items-center gap-1.5">
+                <i data-lucide="footprints" class="w-4 h-4"></i> 散步小任務
+              </div>
+              <p class="font-serif-tc text-sm sm:text-base text-[#4A3B18] leading-relaxed">
+                試著安靜地走 3 分鐘，不滑手機、不急著抵達。聽聽風聲、腳步聲，也聽聽平常被你調成靜音的那個內心聲音。
+              </p>
+            </div>
+
+            <div class="space-y-5 pt-1">
+              <div class="space-y-2">
+                <label for="s2_quietMoment" class="block text-sm font-bold text-[#2A2622]">1. 在剛剛獨處或平常一個人的時候，你最常在什麼瞬間感覺到「平靜」？</label>
+                <textarea id="s2_quietMoment" data-field="s2_quietMoment" rows="3" placeholder="例如：睡前關燈的那刻、一個人喝熱咖啡、騎車吹風的時候..." class="w-full px-4 py-3 rounded-xl border border-[#DDD1C0] bg-[#FAF6F0]/60 text-sm leading-relaxed">${escapeHtml(a.s2_quietMoment)}</textarea>
+              </div>
+
+              <div class="space-y-2">
+                <label for="s2_innerVoice" class="block text-sm font-bold text-[#2A2622]">2. 如果此時此刻的你，可以對「最近有點勉強自己的你」說一句話，你想說什麼？</label>
+                <textarea id="s2_innerVoice" data-field="s2_innerVoice" rows="4" placeholder="不用大道理，像跟最好的朋友說話一樣輕聲告訴自己..." class="w-full px-4 py-3 rounded-xl border border-[#DDD1C0] bg-[#FAF6F0]/60 text-sm leading-relaxed">${escapeHtml(a.s2_innerVoice)}</textarea>
+              </div>
+            </div>
+
+            ${stationFooterNav(2, '前往第三站：微光與牽絆', true)}
+          </article>
+        `;
+      }
+
+      // 第三站：微光與牽絆
+      function renderStation3() {
+        const st = STATIONS[3];
+        const a = state.answers;
+        return `
+          <article class="paper-card rounded-3xl p-5 sm:p-8 space-y-6">
+            ${stationHeader(st)}
+
+            <div class="rounded-2xl bg-[#EEF2EF] border border-[#D4DFD7] p-4 sm:p-5 space-y-2">
+              <div class="text-xs font-medium text-[#3F5A4C] flex items-center gap-1.5">
+                <i data-lucide="sun" class="w-4 h-4"></i> 情境引言
+              </div>
+              <p class="font-serif-tc text-sm sm:text-base text-[#2D3D35] leading-relaxed">
+                「就算是一個人走很遠的路，抬頭的時候，總會有幾盞燈、幾個人，或某件微不足道的小事，曾經默默照亮過你的影子。」
+              </p>
+            </div>
+
+            <div class="space-y-5">
+              <div class="space-y-2">
+                <label for="s3_lightBearer" class="block text-sm font-bold text-[#2A2622]">1. 回顧這一年，有沒有哪一個人（或寵物、作品、陌生人），曾經像微光一樣陪過你？</label>
+                <textarea id="s3_lightBearer" data-field="s3_lightBearer" rows="3" placeholder="寫下他/她的名字，以及那句話或那個舉動..." class="w-full px-4 py-3 rounded-xl border border-[#DDD1C0] bg-[#FAF6F0]/60 text-sm leading-relaxed">${escapeHtml(a.s3_lightBearer)}</textarea>
+              </div>
+
+              <div class="space-y-2">
+                <label for="s3_gratefulThing" class="block text-sm font-bold text-[#2A2622]">2. 有一件很容易被忽略，但你其實很想說聲「謝謝」的小事是什麼？</label>
+                <textarea id="s3_gratefulThing" data-field="s3_gratefulThing" rows="4" placeholder="也可以謝謝自己的身體、謝謝今天的好天氣，或是謝謝沒有放棄的自己..." class="w-full px-4 py-3 rounded-xl border border-[#DDD1C0] bg-[#FAF6F0]/60 text-sm leading-relaxed">${escapeHtml(a.s3_gratefulThing)}</textarea>
+              </div>
+            </div>
+
+            ${stationFooterNav(3, '前往第四站：卸下行李的時刻', true)}
+          </article>
+        `;
+      }
+
+      // 第四站：卸下行李的時刻（暮光卡片）
+      function renderStation4() {
+        const st = STATIONS[4];
+        const a = state.answers;
+        return `
+          <article class="paper-card rounded-3xl p-5 sm:p-8 space-y-6">
+            ${stationHeader(st)}
+
+            <div class="twilight-card rounded-2xl p-5 sm:p-6 space-y-2 shadow-lg">
+              <div class="text-xs font-medium text-[#E6B86A] flex items-center gap-1.5">
+                <i data-lucide="moon-star" class="w-4 h-4"></i> 暮色提問
+              </div>
+              <p class="font-serif-tc text-sm sm:text-base text-[#F7F1E5]/95 leading-relaxed">
+                「天色漸暗之前，我們來整理一下背包。有些重量陪你走到了這裡，但它不一定需要跟著你走進明天。」
+              </p>
+            </div>
+
+            <div class="space-y-5">
+              <div class="space-y-2">
+                <label for="s4_letGo" class="block text-sm font-bold text-[#2A2622]">1. 有什麼擔心、遺憾或不必要的標準，你願意試著在這裡放下？</label>
+                <textarea id="s4_letGo" data-field="s4_letGo" rows="3" placeholder="把它留在今天黃昏裡，不必全部扛在肩上..." class="w-full px-4 py-3 rounded-xl border border-[#DDD1C0] bg-[#FAF6F0]/60 text-sm leading-relaxed">${escapeHtml(a.s4_letGo)}</textarea>
+              </div>
+
+              <div class="space-y-2">
+                <label for="s4_keepWithMe" class="block text-sm font-bold text-[#2A2622]">2. 相反地，有哪一份勇氣、習慣或信念，你想放進口袋，繼續帶往明年？</label>
+                <textarea id="s4_keepWithMe" data-field="s4_keepWithMe" rows="4" placeholder="例如：保持好奇、好好吃飯、允許自己休息..." class="w-full px-4 py-3 rounded-xl border border-[#DDD1C0] bg-[#FAF6F0]/60 text-sm leading-relaxed">${escapeHtml(a.s4_keepWithMe)}</textarea>
+              </div>
+            </div>
+
+            ${stationFooterNav(4, '前往終章：寫給一年後的信', true)}
+          </article>
+        `;
+      }
+
+      // 終章：寫給一年後的信
+      function renderStation5() {
+        const st = STATIONS[5];
+        const a = state.answers;
+        const sealed = state.letterSealed;
+
+        return `
+          <article class="paper-card rounded-3xl p-5 sm:p-8 space-y-6">
+            ${stationHeader(st)}
+
+            <div class="flex flex-wrap items-center justify-between gap-2 text-sm text-[#5B534A]">
+              <p>現在，把前面走過的風景折進信紙裡，寫一封信給 <strong>${formatNextYear()}</strong> 的自己。</p>
+              <button id="btn-open-notes" type="button" class="shrink-0 px-3 py-1.5 rounded-full border border-[#C88A3B]/40 bg-[#C88A3B]/10 hover:bg-[#C88A3B]/20 text-[#8A5A1E] text-xs font-medium transition flex items-center gap-1.5 no-print">
+                <i data-lucide="sparkles" class="w-3.5 h-3.5"></i>
+                <span>回顧各站心聲</span>
+              </button>
+            </div>
+
+            <!-- 信紙主體 -->
+            <div class="letter-paper rounded-2xl p-5 sm:p-8 space-y-5 relative">
+              <div class="flex flex-wrap items-center justify-between gap-2 text-xs text-[#8A7A66] border-b border-[#E8DEC9] pb-3">
+                <span>寄件日：${formatToday()}</span>
+                <span>收件日：${formatNextYear()}</span>
+              </div>
+
+              ${sealed ? `
+                <!-- 封存印章 -->
+                <div class="stamp-animate absolute top-4 right-4 sm:top-6 sm:right-6 px-3 py-1.5 rounded-lg border-2 border-[#A63A3A] text-[#A63A3A] font-serif-tc font-bold text-xs sm:text-sm tracking-widest -rotate-12 bg-[#FFFDF8]/90 shadow-sm pointer-events-none">
+                  已封存・${escapeHtml(state.sealedDate || formatToday())}
+                </div>
+              ` : ''}
+
+              <div class="space-y-4">
+                <div class="font-serif-tc text-base font-bold text-[#2A2622]">
+                  親愛的一年後${state.travelerName ? `的${escapeHtml(state.travelerName)}` : '的我'}：
+                </div>
+
+                <textarea id="letterBody" data-field="letterBody" rows="8" placeholder="你可以問問未來的自己：你現在還好嗎？當初擔心的事後來怎麼了？有沒有好好照顧自己？&#10;&#10;也可以把這趟旅程裡最想保留的溫柔，全部寫在這裡..." class="w-full px-4 py-3.5 rounded-xl border border-[#E2D5C1] bg-white/80 font-serif-tc text-sm sm:text-base leading-loose text-[#2A2622] resize-y">${escapeHtml(a.letterBody)}</textarea>
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-2">
+                  <div class="space-y-1">
+                    <label for="oneWordWish" class="block text-xs text-[#665E55]">送給明年的自己一個祝福詞：</label>
+                    <input id="oneWordWish" data-field="oneWordWish" type="text" value="${escapeHtml(a.oneWordWish)}" placeholder="例如：平安、自在、發光" class="w-full px-3.5 py-2 rounded-xl border border-[#E2D5C1] bg-white/80 text-sm">
+                  </div>
+                  <div class="space-y-1">
+                    <label for="letterSign" class="block text-xs text-[#665E55]">署名（今天的你）：</label>
+                    <input id="letterSign" data-field="letterSign" type="text" value="${escapeHtml(a.letterSign || state.travelerName)}" placeholder="例如：2026 年冬天的我" class="w-full px-3.5 py-2 rounded-xl border border-[#E2D5C1] bg-white/80 text-sm">
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- 封存與匯出操作列 -->
+            <div class="flex flex-wrap items-center justify-center gap-3 pt-2 no-print">
+              <button id="btn-seal-letter" type="button" class="wax-seal-btn px-6 py-3 rounded-full text-[#FFF8F6] text-sm font-medium flex items-center gap-2 cursor-pointer">
+                <i data-lucide="stamp" class="w-4 h-4"></i>
+                <span>${sealed ? '重新蓋章封存' : '蓋上火漆・封存此信'}</span>
+              </button>
+              <button id="btn-export-txt" type="button" class="px-5 py-3 rounded-full border border-[#2C3E35]/30 bg-white hover:bg-[#F5EFE6] text-[#2C3E35] text-sm font-medium transition flex items-center gap-1.5">
+                <i data-lucide="download" class="w-4 h-4"></i>
+                <span>匯出文字檔保存</span>
+              </button>
+              <button id="btn-print-letter" type="button" class="px-5 py-3 rounded-full border border-[#D8CBB8] bg-white hover:bg-[#F5EFE6] text-[#5B534A] text-sm font-medium transition flex items-center gap-1.5">
+                <i data-lucide="printer" class="w-4 h-4"></i>
+                <span>列印／存成 PDF</span>
+              </button>
+            </div>
+
+            ${stationFooterNav(5)}
+          </article>
+        `;
+      }
+
+      // 主渲染函數
+      function render() {
+        renderProgressBar();
+        const view = document.getElementById('app-view');
+        if (!view) return;
+
+        let html = '';
+        if (state.currentView === 'welcome') {
+          html = renderWelcome();
+        } else {
+          switch (state.currentStation) {
+            case 0: html = renderStation0(); break;
+            case 1: html = renderStation1(); break;
+            case 2: html = renderStation2(); break;
+            case 3: html = renderStation3(); break;
+            case 4: html = renderStation4(); break;
+            case 5: html = renderStation5(); break;
+            default: html = renderStation0();
+          }
+        }
+
+        view.innerHTML = html;
+        view.classList.remove('fade-in');
+        void view.offsetWidth; // trigger reflow
+        view.classList.add('fade-in');
+
+        bindViewEvents();
+        if (window.lucide) lucide.createIcons();
+      }
+
+      // 綁定當前視圖事件
+      function bindViewEvents() {
+        // 首頁事件
+        const startBtn = document.getElementById('btn-start-journey');
+        if (startBtn) {
+          startBtn.addEventListener('click', () => {
+            const nameInput = document.getElementById('input-traveler-name');
+            if (nameInput) state.travelerName = nameInput.value.trim();
+            state.currentView = 'station';
+            saveState();
+            render();
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+          });
+        }
+
+        const welcomeHostBtn = document.getElementById('btn-welcome-host');
+        if (welcomeHostBtn) {
+          welcomeHostBtn.addEventListener('click', openHostModal);
+        }
+
+        const nameInput = document.getElementById('input-traveler-name');
+        if (nameInput) {
+          nameInput.addEventListener('input', () => {
+            state.travelerName = nameInput.value;
+            saveState();
+          });
+        }
+
+        // 序章火漆印章拆信
+        const breakSealBtn = document.getElementById('btn-break-seal');
+        if (breakSealBtn) {
+          breakSealBtn.addEventListener('click', () => {
+            state.envelopeOpened = true;
+            if (state.unlockedMax < 1) state.unlockedMax = 1;
+            saveState('已拆開神秘來信');
+            render();
+          });
+        }
+
+        // 自動儲存所有表單欄位
+        document.querySelectorAll('[data-field]').forEach(el => {
+          el.addEventListener('input', () => {
+            const field = el.getAttribute('data-field');
+            state.answers[field] = el.value;
+            saveState();
+          });
+        });
+
+        // 上一站／下一站／回首頁
+        const prevBtn = document.getElementById('btn-prev-station');
+        if (prevBtn) {
+          prevBtn.addEventListener('click', () => {
+            if (state.currentStation > 0) {
+              state.currentStation -= 1;
+              saveState();
+              render();
+              window.scrollTo({ top: 0, behavior: 'smooth' });
+            }
+          });
+        }
+
+        const nextBtn = document.getElementById('btn-next-station');
+        if (nextBtn) {
+          nextBtn.addEventListener('click', () => {
+            if (state.currentStation === 0 && !state.envelopeOpened && !state.freeMode) {
+              showToast('請先點擊紅色火漆印章拆開信封喔');
+              return;
+            }
+            const nextId = state.currentStation + 1;
+            if (nextId < STATIONS.length) {
+              state.currentStation = nextId;
+              if (nextId > state.unlockedMax) state.unlockedMax = nextId;
+              saveState(`已前往${STATIONS[nextId].short}`);
+              render();
+              window.scrollTo({ top: 0, behavior: 'smooth' });
+            }
+          });
+        }
+
+        const backHomeBtn = document.getElementById('btn-back-home');
+        if (backHomeBtn) {
+          backHomeBtn.addEventListener('click', () => {
+            state.currentView = 'welcome';
+            saveState();
+            render();
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+          });
+        }
+
+        // 終章：回顧各站心聲
+        const openNotesBtn = document.getElementById('btn-open-notes');
+        if (openNotesBtn) {
+          openNotesBtn.addEventListener('click', openNotesModal);
+        }
+
+        // 終章：蓋章封存
+        const sealBtn = document.getElementById('btn-seal-letter');
+        if (sealBtn) {
+          sealBtn.addEventListener('click', () => {
+            if (!state.answers.letterBody.trim()) {
+              showToast('先寫下幾句給一年後自己的話吧');
+              const ta = document.getElementById('letterBody');
+              if (ta) ta.focus();
+              return;
+            }
+            state.letterSealed = true;
+            state.sealedDate = formatToday();
+            state.unlockedMax = 5;
+            saveState('已蓋上火漆印章封存信件');
+            render();
+          });
+        }
+
+        // 終章：匯出文字檔
+        const exportBtn = document.getElementById('btn-export-txt');
+        if (exportBtn) {
+          exportBtn.addEventListener('click', exportLetterTxt);
+        }
+
+        // 終章：列印／PDF
+        const printBtn = document.getElementById('btn-print-letter');
+        if (printBtn) {
+          printBtn.addEventListener('click', () => window.print());
+        }
+      }
+
+      // 匯出 TXT
+      function exportLetterTxt() {
+        const a = state.answers;
+        const lines = [
+          '《未寄出的信：尋找一年後的自己》探索紀錄與封存信件',
+          `寄件日：${formatToday()}`,
+          `收件日：${formatNextYear()}`,
+          '====================================',
+          '',
+          '【第一站：如果人生是一個故事】',
+          `章節標題：${a.s1_chapterTitle || '（未填寫）'}`,
+          `關鍵字：${a.s1_keywords || '（未填寫）'}`,
+          `留給自己的書籤：${a.s1_highlight || '（未填寫）'}`,
+          '',
+          '【第二站：一個人的旅程】',
+          `感覺平靜的瞬間：${a.s2_quietMoment || '（未填寫）'}`,
+          `想對自己說的話：${a.s2_innerVoice || '（未填寫）'}`,
+          '',
+          '【第三站：微光與牽絆】',
+          `像微光陪過我的人：${a.s3_lightBearer || '（未填寫）'}`,
+          `想說謝謝的小事：${a.s3_gratefulThing || '（未填寫）'}`,
+          '',
+          '【第四站：卸下行李的時刻】',
+          `願意放下的重量：${a.s4_letGo || '（未填寫）'}`,
+          `想帶往明年的信念：${a.s4_keepWithMe || '（未填寫）'}`,
+          '',
+          '====================================',
+          '【終章：寫給一年後的信】',
+          '',
+          a.letterBody || '（尚未撰寫信件內容）',
+          '',
+          `送給明年的祝福詞：${a.oneWordWish || '（未填寫）'}`,
+          `署名：${a.letterSign || state.travelerName || '今天的我'}`
+        ];
+
+        const blob = new Blob([lines.join('\n')], { type: 'text/plain;charset=utf-8' });
+        const url = URL.createObjectURL(blob);
+        const link = document.createElement('a');
+        link.href = url;
+        link.download = `未寄出的信_${new Date().getFullYear()}.txt`;
+        document.body.appendChild(link);
+        link.click();
+        document.body.removeChild(link);
+        URL.revokeObjectURL(url);
+        showToast('已匯出文字檔保存');
+      }
+
+      // 渲染並開啟「引導員手冊」彈窗
+      function openHostModal() {
+        const body = document.getElementById('host-modal-body');
+        if (body) {
+          body.innerHTML = `
+            <div class="rounded-xl bg-[#EEF2EF] border border-[#D4DFD7] p-4 space-y-1.5">
+              <div class="font-bold text-[#2C3E35]">活動總覽</div>
+              <p>本手冊設計為 <strong>100 分鐘沉浸式個人探索旅程</strong>，適合團康、讀書會、青年營隊或年末回顧工作坊。參加者可使用手機開啟本網頁，引導員只需負責轉場氛圍營造與時間提醒。</p>
+            </div>
+
+            <div class="space-y-2.5">
+              <h3 class="font-serif-tc font-bold text-base text-[#2A2622]">時間流程表（共 100 分鐘）</h3>
+              <div class="border border-[#E5DCD0] rounded-xl overflow-hidden">
+                <table class="w-full text-left text-xs sm:text-sm">
+                  <thead class="bg-[#F6EFE5] text-[#5B534A]">
+                    <tr>
+                      <th class="p-2.5 font-semibold">站點</th>
+                      <th class="p-2.5 font-semibold">時間</th>
+                      <th class="p-2.5 font-semibold">建議場地</th>
+                      <th class="p-2.5 font-semibold">引導重點</th>
+                    </tr>
+                  </thead>
+                  <tbody class="divide-y divide-[#EAE0D2] bg-white">
+                    <tr>
+                      <td class="p-2.5 font-medium">序章・神秘來信</td>
+                      <td class="p-2.5 whitespace-nowrap">10 分鐘</td>
+                      <td class="p-2.5">集合廣場</td>
+                      <td class="p-2.5">說明規則（無對錯、手機靜音），邀請大家一起點擊火漆印章拆信。</td>
+                    </tr>
+                    <tr>
+                      <td class="p-2.5 font-medium">第一站・如果人生是一個故事</td>
+                      <td class="p-2.5 whitespace-nowrap">15 分鐘</td>
+                      <td class="p-2.5">涼亭／閱讀區</td>
+                      <td class="p-2.5">引導參加者用「書本章節」的距離感，溫柔回顧這一年。</td>
+                    </tr>
+                    <tr>
+                      <td class="p-2.5 font-medium">第二站・一個人的旅程</td>
+                      <td class="p-2.5 whitespace-nowrap">15 分鐘</td>
+                      <td class="p-2.5">靜謐步道</td>
+                      <td class="p-2.5">安排 3 分鐘靜默散步，鼓勵減少交談、回到自我覺察。</td>
+                    </tr>
+                    <tr>
+                      <td class="p-2.5 font-medium">第三站・微光與牽絆</td>
+                      <td class="p-2.5 whitespace-nowrap">20 分鐘</td>
+                      <td class="p-2.5">林蔭草坪</td>
+                      <td class="p-2.5">可選配 5 分鐘兩人小組輕分享，互相聽見彼此的感謝。</td>
+                    </tr>
+                    <tr>
+                      <td class="p-2.5 font-medium">第四站・卸下行李的時刻</td>
+                      <td class="p-2.5 whitespace-nowrap">15 分鐘</td>
+                      <td class="p-2.5">暮色觀景台</td>
+                      <td class="p-2.5">建議切換柔和音樂，引導區分「想放下的」與「想帶走的」。</td>
+                    </tr>
+                    <tr>
+                      <td class="p-2.5 font-medium">終章・寫給一年後的信</td>
+                      <td class="p-2.5 whitespace-nowrap">25 分鐘</td>
+                      <td class="p-2.5">自由角落</td>
+                      <td class="p-2.5">預留充裕書寫時間，結束後提醒大家匯出文字檔或存成 PDF。</td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+
+            <div class="space-y-2">
+              <h3 class="font-serif-tc font-bold text-base text-[#2A2622]">帶領小叮嚀</h3>
+              <ul class="list-disc pl-5 space-y-1 text-[#4A433B]">
+                <li>若參與者想直接跳到特定站點，可點擊右上角「<strong>闖關模式</strong>」切換為「<strong>自由模式</strong>」。</li>
+                <li>所有文字皆僅儲存在參加者自己的裝置（localStorage），不經過任何伺服器，可安心書寫隱私心情。</li>
+                <li>現場若搭配輕柔的木吉他或雨聲環境音樂，沉浸感會更完整。</li>
+              </ul>
+            </div>
+          `;
+        }
+        document.getElementById('host-modal').classList.remove('hidden');
+      }
+
+      // 渲染並開啟「回顧各站心聲」彈窗
+      function openNotesModal() {
+        const a = state.answers;
+        const blocks = [
+          {
+            title: '第一站｜如果人生是一個故事',
+            items: [
+              { label: '章節標題', val: a.s1_chapterTitle },
+              { label: '關鍵字', val: a.s1_keywords },
+              { label: '留給自己的書籤', val: a.s1_highlight }
+            ]
+          },
+          {
+            title: '第二站｜一個人的旅程',
+            items: [
+              { label: '感覺平靜的瞬間', val: a.s2_quietMoment },
+              { label: '想對自己說的話', val: a.s2_innerVoice }
+            ]
+          },
+          {
+            title: '第三站｜微光與牽絆',
+            items: [
+              { label: '像微光陪過我的人', val: a.s3_lightBearer },
+              { label: '想說謝謝的小事', val: a.s3_gratefulThing }
+            ]
+          },
+          {
+            title: '第四站｜卸下行李的時刻',
+            items: [
+              { label: '願意放下的重量', val: a.s4_letGo },
+              { label: '想帶往明年的信念', val: a.s4_keepWithMe }
+            ]
+          }
+        ];
+
+        const body = document.getElementById('notes-modal-body');
+        if (body) {
+          body.innerHTML = blocks.map(b => `
+            <div class="rounded-xl border border-[#E5DCD0] bg-[#FAF6F0]/70 p-4 space-y-2.5">
+              <div class="font-serif-tc font-bold text-sm text-[#2C3E35]">${b.title}</div>
+              ${b.items.map(it => `
+                <div class="space-y-0.5">
+                  <div class="text-xs text-[#8A7E70]">${it.label}</div>
+                  <div class="text-sm text-[#2A2622] whitespace-pre-wrap">${it.val ? escapeHtml(it.val) : '<span class="text-[#B0A699] italic">（尚未填寫）</span>'}</div>
+                </div>
+              `).join('')}
+            </div>
+          `).join('');
+        }
+        document.getElementById('notes-modal').classList.remove('hidden');
+      }
+
+      // 全域控制列事件綁定
+      document.getElementById('btn-home-logo').addEventListener('click', () => {
+        state.currentView = 'welcome';
+        saveState();
+        render();
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      });
+
+      document.getElementById('btn-toggle-free').addEventListener('click', () => {
+        state.freeMode = !state.freeMode;
+        saveState(state.freeMode ? '已切換為自由瀏覽模式' : '已切換為依序闖關模式');
+        render();
+      });
+
+      document.getElementById('btn-open-host').addEventListener('click', openHostModal);
+      document.getElementById('btn-close-host').addEventListener('click', () => {
+        document.getElementById('host-modal').classList.add('hidden');
+      });
+      document.getElementById('host-modal').addEventListener('click', (e) => {
+        if (e.target.id === 'host-modal') e.target.classList.add('hidden');
+      });
+
+      document.getElementById('btn-reset-prompt').addEventListener('click', () => {
+        document.getElementById('reset-modal').classList.remove('hidden');
+      });
+      document.getElementById('btn-cancel-reset').addEventListener('click', () => {
+        document.getElementById('reset-modal').classList.add('hidden');
+      });
+      document.getElementById('btn-confirm-reset').addEventListener('click', () => {
+        localStorage.removeItem(STORAGE_KEY);
+        state = getDefaultState();
+        document.getElementById('reset-modal').classList.add('hidden');
+        showToast('已清除所有本機紀錄');
+        render();
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      });
+
+      document.getElementById('btn-close-notes').addEventListener('click', () => {
+        document.getElementById('notes-modal').classList.add('hidden');
+      });
+      document.getElementById('notes-modal').addEventListener('click', (e) => {
+        if (e.target.id === 'notes-modal') e.target.classList.add('hidden');
+      });
+
+      // 初始化渲染
+      render();
+    })();
+  </script>
+</body>
+</html>
